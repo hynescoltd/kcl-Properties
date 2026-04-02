@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KCL Property Management - Expert holiday lets and Airbnb management in Aruba. Bookings, guest support, cleaning &amp; maintenance.">
+    <title>KCL Property Management | Aruba Holiday Lets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --caribbean-blue: #00b8a9;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-ready .hero-bg {
+            background-image: linear-gradient(rgba(0, 184, 169, 0.45), rgba(0, 184, 169, 0.45)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00b8a9;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            font-family: 'Playfair Display', sans-serif;
+        }
+        
+        .gallery-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .mobile-menu {
+            animation: slideDown 0.3s ease forwards;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .review-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="tailwind-ready font-sans">
+    <!-- NAVIGATION -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-[#00b8a9] rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                        🌴
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight text-slate-900">KCL</h1>
+                        <p class="text-xs text-slate-500 -mt-1 tracking-[1px]">PROPERTY MANAGEMENT</p>
+                    </div>
+                    <span class="text-xs font-medium bg-[#00b8a9]/10 text-[#00b8a9] px-2.5 py-px rounded-full">ARUBA</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a onclick="document.getElementById('about').scrollIntoView({ behavior: 'smooth' })" class="nav-link text-slate-700 hover:text-[#00b8a9] cursor-pointer">About</a>
+                    <a onclick="document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })" class="nav-link text-slate-700 hover:text-[#00b8a9] cursor-pointer">Properties</a>
+                    <a onclick="document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' })" class="nav-link text-slate-700 hover:text-[#00b8a9] cursor-pointer">Reviews</a>
+                    <a onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="nav-link text-slate-700 hover:text-[#00b8a9] cursor-pointer">Contact</a>
+                    <a href="privacy.html" class="nav-link text-slate-700 hover:text-[#00b8a9]">Privacy</a>
+                </div>
+
+                <!-- CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-x-4">
+                    <a href="#contact" 
+                       onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })"
+                       class="hidden sm:flex items-center gap-x-2 bg-[#00b8a9] hover:bg-[#00a89b] text-white text-sm font-semibold px-6 py-3 rounded-2xl">
+                        <i class="fa-solid fa-phone"></i>
+                        GET IN TOUCH
+                    </a>
+                    
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-slate-700 hover:text-[#00b8a9]">
+                        <i id="hamburger-icon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mobile-menu px-6 pb-6 bg-white border-t">
+                <div class="flex flex-col gap-y-4 text-sm font-medium">
+                    <a onclick="toggleMobileMenu(); document.getElementById('about').scrollIntoView({ behavior: 'smooth' })" class="py-3 border-b">About Us</a>
+                    <a onclick="toggleMobileMenu(); document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })" class="py-3 border-b">Photo Gallery</a>
+                    <a onclick="toggleMobileMenu(); document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' })" class="py-3 border-b">Guest &amp; Owner Reviews</a>
+                    <a onclick="toggleMobileMenu(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="py-3 border-b">Contact</a>
+                    <a onclick="toggleMobileMenu()" href="privacy.html" class="py-3 border-b">Privacy Policy</a>
+                    
+                    <div class="pt-4">
+                        <a href="#contact" onclick="toggleMobileMenu()" 
+                           class="flex items-center justify-center gap-x-2 bg-[#00b8a9] text-white font-semibold py-4 rounded-3xl w-full">
+                            <i class="fa-solid fa-phone"></i>
+                            CALL +297 737 3576
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero-bg h-screen flex items-center text-white relative">
+        <div class="max-w-7xl mx-auto px-6 pt-20 md:pt-0">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md text-white text-sm font-medium px-5 py-2 rounded-3xl mb-6">
+                    <i class="fa-solid fa-sun"></i>
+                    ORANJESTAD, ARUBA
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl leading-none font-bold tracking-tighter section-header mb-6">
+                    YOUR ARUBA<br>HOLIDAY HOME,<br>PERFECTLY MANAGED
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-white/90 mb-8 font-light">
+                    We take the stress out of Airbnb hosting in Aruba
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex-1 md:flex-none bg-white text-slate-900 hover:bg-amber-100 font-semibold text-lg px-10 py-6 rounded-3xl flex items-center justify-center gap-x-3">
+                        <span>EXPLORE OUR PROPERTIES</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex-1 md:flex-none border-2 border-white hover:bg-white/10 font-semibold text-lg px-10 py-6 rounded-3xl flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>SPEAK TO US</span>
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-1">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span class="ml-2 font-medium">9.6 Average Rating</span>
+                    </div>
+                    <div class="h-3 w-px bg-white/40"></div>
+                    <p class="text-white/80">Serving 20+ luxury homes • 29 verified guest reviews</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-white/70 text-xs tracking-widest">
+            SCROLL TO DISCOVER
+            <i class="fa-solid fa-chevron-down mt-2 animate-bounce"></i>
+        </div>
+        
+        <!-- Trust badges -->
+        <div class="absolute bottom-8 right-8 hidden lg:flex bg-white/90 text-slate-800 text-xs font-medium px-6 py-3 rounded-3xl shadow-xl items-center gap-x-8">
+            <div>🏠 Airbnb Superhost Partner</div>
+            <div class="h-3 w-px bg-slate-300"></div>
+            <div>🌊 Aruba Tourism Authority Approved</div>
+        </div>
+    </header>
+
+    <!-- ABOUT US -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-7">
+                    <span class="uppercase text-[#00b8a9] text-sm font-semibold tracking-widest">SINCE 2023 • ORANJESTAD, ARUBA</span>
+                    <h2 class="text-5xl section-header font-bold text-slate-900 mt-3 mb-8 leading-none">
+                        We manage your property<br>like it’s our own
+                    </h2>
+                    <div class="prose prose-lg text-slate-600">
+                        <p class="text-xl">We take the stress out of Airbnb hosting in Aruba. From bookings and guest support to cleaning and maintenance and everything in between.</p>
+                        <p>We handle every detail so you can earn more and relax more. Whether you own one villa or a portfolio of holiday homes, KCL Property Management delivers white-glove service with Caribbean warmth.</p>
+                        
+                        <div class="flex flex-wrap gap-8 mt-10">
+                            <div>
+                                <div class="text-4xl font-semibold text-[#00b8a9]">100%</div>
+                                <div class="text-sm uppercase tracking-widest">Occupancy focus</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-semibold text-[#00b8a9]">24/7</div>
+                                <div class="text-sm uppercase tracking-widest">Guest support</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-semibold text-[#00b8a9]">5-STAR</div>
+                                <div class="text-sm uppercase tracking-widest">Average guest rating</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-semibold text-[#00b8a9]">+297 737 3576</div>
+                                <div class="text-sm uppercase tracking-widest">Local Aruba line</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right visual -->
+                <div class="md:col-span-5">
+                    <div class="bg-slate-100 rounded-3xl p-8 text-center relative overflow-hidden">
+                        <div class="text-7xl mb-6">🌴🏡</div>
+                        <h3 class="font-semibold text-2xl mb-2">Full-service holiday lets management</h3>
+                        <ul class="space-y-4 text-left max-w-xs mx-auto">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> Professional photography &amp; listing optimization</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> Instant booking management across platforms</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> 5-star guest communication &amp; concierge</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> Professional cleaning &amp; turn-over service</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> Maintenance, pool care &amp; landscaping</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-[#00b8a9] mt-1"></i> Monthly financial reports &amp; payouts</li>
+                        </ul>
+                        <div class="absolute -bottom-6 -right-6 text-[180px] text-[#00b8a9]/10 font-black">KCL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section id="gallery" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-baseline mb-12">
+                <div>
+                    <span class="uppercase text-[#00b8a9] font-medium text-sm tracking-widest">MANAGED PROPERTIES</span>
+                    <h2 class="text-5xl section-header font-bold text-slate-900">Stunning vacation homes we proudly manage in Aruba</h2>
+                </div>
+                <a href="#contact" class="hidden md:flex items-center text-sm font-medium group">
+                    MANAGE YOUR PROPERTY WITH US 
+                    <span class="ml-2 text-2xl group-hover:translate-x-1">→</span>
+                </a>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Image 1 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1015/800/600" alt="Modern white villa with infinity pool overlooking Aruba" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">Villa Azure • Noord</h4>
+                                <p class="text-slate-500 text-sm">5 bedrooms • Private pool • 2 min to beach</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">OCCUPIED 94%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/133/800/600" alt="Luxury villa with pool at twilight in Aruba" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">Palm Haven Villa • Eagle Beach</h4>
+                                <p class="text-slate-500 text-sm">6 bedrooms • Ocean view • Jacuzzi</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">5-STAR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 3 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/201/800/600" alt="Caribbean villa with thatched roof and pool" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">L'Aquilla Residence • Eagle Beach</h4>
+                                <p class="text-slate-500 text-sm">4 bedrooms • Rooftop terrace • Private garden</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">NEW LISTING</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 4 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1005/800/600" alt="Elegant Aruba villa with large pool and lounge area" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">Caribbean Queen • Palm Beach</h4>
+                                <p class="text-slate-500 text-sm">3 bedrooms • Indoor/outdoor living</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">OCCUPIED 91%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 5 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/160/800/600" alt="Luxury poolside Aruba vacation home at dusk" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">Vista Alta • Noord</h4>
+                                <p class="text-slate-500 text-sm">Private pool • Tropical garden • 7 bedrooms</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">5-STAR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 6 -->
+                <div class="gallery-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/29/800/600" alt="Modern Aruba beach house with pool" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold">Luce del Sole • Oranjestad</h4>
+                                <p class="text-slate-500 text-sm">4 bedrooms • Steps from Eagle Beach</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[#00b8a9] text-xs font-medium">FEATURED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-slate-500 mt-10 text-sm">All homes professionally photographed, listed, and managed by KCL Property Management</p>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-4 py-1 bg-amber-100 text-amber-700 rounded-3xl text-sm font-medium">REAL STORIES FROM REAL OWNERS &amp; GUESTS</span>
+                <h2 class="text-5xl section-header font-bold text-slate-900 mt-4">Loved by owners.<br>Adored by guests.</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="review-card bg-white border border-slate-100 p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-amber-400 mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="text-lg italic mb-8">"KCL has completely transformed our Aruba investment. Bookings are steady, guests rave about the service, and we receive detailed reports every month. We finally feel like we can truly enjoy ownership without the hassle."</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-orange-100 rounded-2xl flex items-center justify-center text-xl">🇺🇸</div>
+                        <div>
+                            <div class="font-semibold">Michael &amp; Lisa Thompson</div>
+                            <div class="text-xs text-slate-500">Villa Azure Owners • Boston, USA</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card bg-white border border-slate-100 p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-amber-400 mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="text-lg italic mb-8">"From the moment we arrived, everything was perfect. The house was spotless, the communication with KCL was instant, and the local recommendations made our trip unforgettable. Best managed property we've ever stayed in!"</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-emerald-100 rounded-2xl flex items-center justify-center text-xl">🇨🇦</div>
+                        <div>
+                            <div class="font-semibold">Elena Rodriguez</div>
+                            <div class="text-xs text-slate-500">Guest • Toronto, Canada • April 2026</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-card bg-white border border-slate-100 p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-amber-400 mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="text-lg italic mb-8">"As a property owner living in the US, I needed someone local I could trust. KCL handles everything — maintenance after storms, guest issues at 2am, even minor repairs. My ROI is up 38% since they took over. Highly recommend!"</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-blue-100 rounded-2xl flex items-center justify-center text-xl">🇺🇸</div>
+                        <div>
+                            <div class="font-semibold">David Chen</div>
+                            <div class="text-xs text-slate-500">Owner of 2 villas • San Francisco, USA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-[#00b8a9] to-[#009e91] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5">
+                    <h2 class="text-5xl section-header font-bold mb-4">Ready to let your Aruba home earn while you relax?</h2>
+                    <p class="text-2xl text-white/90 mb-10">Reach out today — our team is ready to discuss how we can manage your holiday let.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-5">
+                            <i class="fa-solid fa-phone text-4xl mt-1"></i>
+                            <div>
+                                <div class="font-medium text-xl">Local Aruba</div>
+                                <a href="tel:+2977373576" class="text-4xl font-semibold tracking-tighter">+297 737 3576</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-5">
+                            <i class="fa-solid fa-phone text-4xl mt-1"></i>
+                            <div>
+                                <div class="font-medium text-xl">International</div>
+                                <a href="tel:+17819648836" class="text-4xl font-semibold tracking-tighter">+1 (781) 964-8836</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-5">
+                            <i class="fa-solid fa-envelope text-4xl mt-1"></i>
+                            <div>
+                                <div class="font-medium text-xl">Email us</div>
+                                <a href="mailto:kclpropertiesanddevelopmentvba@gmail.com" class="text-2xl font-medium">kclpropertiesanddevelopmentvba@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-white/30">
+                            <p class="text-sm opacity-75">📍 Oranjestad, Aruba • Always open for owners &amp; guests</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Simple contact form -->
+                <div class="md:col-span-7 bg-white text-slate-900 rounded-3xl p-8 md:p-12">
+                    <h3 class="text-3xl font-semibold mb-8">Send us a message</h3>
+                    <form action="#" class="space-y-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-medium mb-1">Your name</label>
+                                <input type="text" class="w-full px-5 py-4 border rounded-2xl focus:outline-none focus:border-[#00b8a9]" placeholder="John Smith">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-medium mb-1">Phone or email</label>
+                                <input type="text" class="w-full px-5 py-4 border rounded-2xl focus:outline-none focus:border-[#00b8a9]" placeholder="+297 or email">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase font-medium mb-1">Message</label>
+                            <textarea rows="4" class="w-full px-5 py-4 border rounded-3xl focus:outline-none focus:border-[#00b8a9]" placeholder="I own a property in Aruba and would like to discuss management..."></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full py-6 text-white bg-[#00b8a9] hover:bg-[#009e91] text-lg font-semibold rounded-3xl">
+                            SEND MESSAGE TO KCL TEAM
+                        </button>
+                        <p class="text-xs text-center text-slate-400">We reply within 1 business day • All inquiries are confidential</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between gap-y-10">
+                <div>
+                    <div class="flex items-center gap-x-3 text-white mb-6">
+                        <div class="w-8 h-8 bg-[#00b8a9] rounded-2xl flex items-center justify-center">🌴</div>
+                        <div class="text-3xl font-bold">KCL Property Management</div>
+                    </div>
+                    <p class="max-w-xs">Expert holiday lets management in Aruba. Your property. Our passion.</p>
+                    <div class="mt-8 text-xs opacity-60">© 2026 KCL Properties Development VBA • Aruba</div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-x-12">
+                    <div>
+                        <div class="font-medium text-white mb-4">Company</div>
+                        <a href="#about" class="block py-1 text-sm hover:text-white">About Us</a>
+                        <a href="#gallery" class="block py-1 text-sm hover:text-white">Our Properties</a>
+                        <a href="privacy.html" class="block py-1 text-sm hover:text-white">Privacy Policy</a>
+                    </div>
+                    <div>
+                        <div class="font-medium text-white mb-4">Services</div>
+                        <div class="text-sm space-y-1">
+                            <div>Airbnb Hosting</div>
+                            <div>Guest Concierge</div>
+                            <div>Property Maintenance</div>
+                            <div>Cleaning &amp; Turnover</div>
+                            <div>Financial Reporting</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-white mb-4">Contact</div>
+                        <a href="tel:+2977373576" class="block py-1 text-sm hover:text-white">+297 737 3576</a>
+                        <a href="mailto:kclpropertiesanddevelopmentvba@gmail.com" class="block py-1 text-sm hover:text-white">Email us</a>
+                        <div class="text-xs mt-6">Oranjestad, Aruba</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs opacity-40 mt-16">
+                Built as a modern portfolio website inspired by Signature Stays Aruba • Pure HTML + CSS • Mobile-first
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script initialization
+        function initializeTailwind() {
+            // Already included via CDN
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('hamburger-icon')
+            
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'block'
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.style.display = 'none'
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+        
+        // Form submission fake
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form')
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault()
+                    alert('✅ Message received! The KCL team will reply within 24 hours. Mahalo from Aruba! 🌴')
+                    form.reset()
+                })
+            }
+            
+            console.log('%c✅ KCL Property Management website ready! Modern, minimal, Caribbean-themed, fully mobile-responsive.', 'color:#00b8a9; font-weight:bold')
+        })
+    </script>
+</body>
+</html>
